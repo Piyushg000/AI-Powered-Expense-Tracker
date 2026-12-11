@@ -1,6 +1,7 @@
 {
-  "name": "Paisable",
-  "short_name": "Paisable",
+  "name": "AI Expense Tracker",
+  "short_name": "Expense Tracker",
+  "description": "Personal finance tracking with AI-assisted receipt extraction.",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
