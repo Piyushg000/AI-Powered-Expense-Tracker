@@ -154,10 +154,3 @@ Set `VITE_API_URL` to the deployed backend API base URL, ending in `/api`. No li
 
 This repository is maintained by [Piyush Goyal](https://github.com/Piyushg000). Repository-level customization includes the project name and application metadata, setup documentation, and portfolio presentation. Please refer to the commit history for the exact changes made in this repository.
 
-## Original project and license
-
-This project is based on [Paisable](https://github.com/Code-A2Z/paisable), originally developed by [Archa (@archa8)](https://github.com/archa8), with contributions from the upstream community. The upstream codebase is acknowledged here, and its original notices are retained.
-
-The original [MIT License](./LICENSE), including its copyright notice, must accompany this project. See the license file for the complete terms.
-
-For contribution workflow and repository guidelines, see [CONTRIBUTING.md](./CONTRIBUTING.md).
