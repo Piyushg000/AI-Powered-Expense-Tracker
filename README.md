@@ -1,137 +1,98 @@
-# Paisable
+# AI Expense Tracker
 
-Paisable is a **full-stack personal finance management app** built with **React (frontend), Node.js/Express (backend), MongoDB (database)**, and enhanced with **Google Gemini AI for OCR-based receipt scanning**. It helps users track income, expenses, receipts, and visualize financial analytics via charts.
+A full-stack personal finance application for recording income and expenses, reviewing spending patterns, and managing receipt uploads. This repository contains a customized copy of the open-source **Paisable** project, with its original MIT license and attribution retained.
+
+> **Project origin:** Based on [Code-A2Z/Paisable](https://github.com/Code-A2Z/paisable), originally developed and maintained by [Archa (@archa8)](https://github.com/archa8), with contributions from the upstream community. The original copyright and license notices are preserved in this repository.
 
 ## Features
 
-* **Authentication** – JWT-based login & signup
-* **Transactions Management** – Add income and expenses with categories
-* **Analytics & Charts** – Visual breakdown by category, income/expense trends
-* **Receipt Management** – Upload receipts and automatically extract expense details using **Google Gemini OCR**
-* **Full-Stack Deployment Ready** – Backend on **Render**, frontend on **Netlify**
-* **Account Settings** – View your profile and delete your account permanently from the app.
+- **Authentication:** JWT-based registration and login.
+- **Transaction management:** Record income and expenses with categories.
+- **Financial overview:** Review balances, summaries, and transaction trends.
+- **Charts and analytics:** Visualize income, expenses, and category breakdowns.
+- **Receipt processing:** Upload receipts and extract expense details using Google Gemini OCR.
+- **Account settings:** View profile information and permanently delete an account.
 
-## Deployment Links
+Feature availability depends on the configured backend services and environment variables.
 
-* Frontend: [Netlify](https://paisable.netlify.app/)
-* Backend: [Render](https://paisable.onrender.com)
+## Technology stack
 
-## Tech Stack
+| Layer | Technologies |
+|---|---|
+| Frontend | React, Vite, React Router, Axios |
+| Styling and UI | Tailwind CSS, Lucide React, React Icons |
+| Backend | Node.js, Express |
+| Database | MongoDB, Mongoose |
+| Authentication | JSON Web Tokens, bcryptjs |
+| Receipt OCR | Google Gemini SDK |
+| File uploads | Multer |
+| API documentation | OpenAPI 3.0 |
+| Testing | Jest, Supertest, Vitest, Testing Library |
+| Development | Nodemon, ESLint |
 
-**Frontend:**
+## Repository structure
 
-* React + Vite
-* React Router
-* Axios
-* TailwindCSS
-
-**Backend:**
-
-* Node.js + Express
-* MongoDB + Mongoose
-* JWT Authentication
-* Multer (for file uploads)
-* Google Gemini AI SDK (for OCR)
-
-**Dev Tools:**
-
-* Nodemon
-* dotenv
-
-**Hosting:**
-
-* Frontend → Netlify
-* Backend → Render
-* Database → MongoDB Atlas
-
-### Project Structure
-
-```
+```text
 .
-├── backend/
-│ ├── server.js # Express app entry
-│ ├── package.json
-│ ├── config/
-│ │ └── db.js
-│ ├── routes/
-│ │ ├── authRoutes.js
-│ │ ├── transactionRoutes.js
-│ │ ├── receiptRoutes.js
-| | └── userRoutes.js
-│ ├── middleware/
-│ ├── controllers/
-│ ├── models/
-│ └── uploads/ # static served files (receipts)
-│
-├── docs/
-│ ├── openapi.yaml
-│
-├── frontend/
-│ ├── src/
-│ │ ├── pages/
-│ │ ├── components/
-│ │ ├── contexts/
-│ │ └── api/
-│ │ └── config/
-│ │ └── hooks/
-│ ├── App.jsx
-│ ├── main.jsx
-│ ├── package.json
-│ ├── vite.config.js
-│ ├── tailwindcss.config.js
-│
+├── backend/       # Express API, routes, controllers, models and middleware
+├── docs/          # OpenAPI specification
+├── frontend/      # React application built with Vite
+├── docker-compose.yml
+├── LICENSE
+├── CONTRIBUTING.md
 └── README.md
 ```
 
-## Getting Started
+## Getting started
 
-### Fork the repository
+### Prerequisites
 
-Before cloning, make sure to fork the repository to your GitHub account.
+- Node.js and npm
+- A MongoDB database (local or MongoDB Atlas)
+- A Google Gemini API key for receipt OCR
 
-1. Go to the GitHub repo page: https://github.com/Code-A2Z/paisable
-2. Click Fork in the top-right corner.
-
-### Clone your fork
+### 1. Clone this repository
 
 ```bash
-git clone https://github.com/your-username/paisable.git
-cd paisable
+git clone https://github.com/Piyushg000/AI-Powered-Expense-Tracker.git
+cd AI-Powered-Expense-Tracker
 ```
 
-### Backend Setup
+### 2. Configure the backend
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a **`.env`** file in the `backend/` folder:
+Create a `.env` file inside `backend/`:
 
 ```env
 PORT=5000
-MONGO_URI=your-mongodb-atlas-uri
-JWT_SECRET=your-secret-key
+MONGO_URI=your-mongodb-connection-string
+JWT_SECRET=replace-with-a-long-random-secret
 GEMINI_API_KEY=your-gemini-api-key
 KEEP_ALIVE_URL=http://localhost:5000
 ```
 
-Start the backend:
+Start the API in development mode:
 
 ```bash
 npm run dev
 ```
 
-Backend will run on → `http://localhost:5000`
+The backend is expected to run at `http://localhost:5000`.
 
-### Frontend Setup
+### 3. Configure the frontend
+
+Open a second terminal:
 
 ```bash
 cd frontend
 npm install
 ```
 
-Create a **`.env`** file in the `frontend/` folder:
+Create a `.env` file inside `frontend/`:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
@@ -143,89 +104,54 @@ Start the frontend:
 npm run dev
 ```
 
-Frontend will run on → `http://localhost:5173`
+Vite will print the local development URL (typically `http://localhost:5173`).
 
-## API Documentation
+## API documentation
 
-The full API reference is defined in **OpenAPI 3.0** format.
+The API specification is maintained in [docs/openapi.yaml](./docs/openapi.yaml). It can be opened with [Swagger Editor](https://editor.swagger.io/) or imported into API clients such as Postman.
 
-See the file → [`docs/openapi.yaml`](./docs/openapi.yaml)
+The documented API areas include authentication, transactions, analytics, receipt uploads, and account management.
 
-You can:
+## Environment and security
 
-* Open it in [Swagger Editor](https://editor.swagger.io/)
-* Import into **Postman** or **Insomnia**
+- Never commit real `.env` files, API keys, database credentials, or JWT secrets.
+- Use strong, unique secrets outside local development.
+- Configure the frontend API URL and backend environment variables separately for each deployment environment.
+- Do not expose private credentials in screenshots, logs, issues, or documentation.
 
-## Core API Endpoints
+## Testing
 
-### Auth
+Backend tests:
 
-* `POST /api/auth/signup` → Register new user
-* `POST /api/auth/login` → Login user
-* `GET /api/auth/me` → Fetch logged-in user profile
+```bash
+cd backend
+npm test
+```
 
-### Transactions
+Frontend tests:
 
-* `GET /api/transactions` → Get all transactions (paginated)
-* `POST /api/transactions` → Create a new transaction
-* `GET /api/transactions/summary` → Get income, expense, balance, and recent transactions
-* `GET /api/transactions/charts` → Get data for dashboard charts
-* `GET /api/transactions/categories/expense` → Get unique expense transaction categories
-* `GET /api/transactions/categories/income` → Get unique income transaction categories
-* `DELETE /api/transactions/category` → Delete a custom category
+```bash
+cd frontend
+npm test
+```
 
-### Analytics
-
-* `GET /api/analytics/summary` → Income vs Expense summary
-* `GET /api/analytics/categories` → Expense breakdown by category
-
-### Receipts
-
-* `POST /api/receipts/upload` → Upload receipt, trigger Gemini OCR, and create a transaction in one step
-
-### Users
-
-* `DELETE /api/users/account` → Delete the authenticated user account permanently
+Run the relevant test suites after making changes. These commands are provided by the existing project configuration; test coverage and passing status should be verified in the environment where the application is run.
 
 ## Deployment
 
-### Backend → Render
+The application can be deployed with a separately configured frontend and backend.
 
-* Configure **Start Command**: `npm start`
-* Add environment variables in Render dashboard
-* Example deployed backend: `https://your-backend.onrender.com`
+- **Backend:** configure the Node.js service to install dependencies and run `npm start`.
+- **Frontend:** build with `npm run build` and publish the generated `dist` directory.
+- **Database:** configure a reachable MongoDB instance.
+- **Environment variables:** set production values in the hosting provider's secret/environment-variable settings.
 
-### Frontend → Netlify
+Set `VITE_API_URL` to the deployed backend API base URL, ending in `/api`. No live deployment is claimed by this repository documentation.
 
-* Build Command: `npm run build`
-* Publish Directory: `dist`
-* Environment Variable: `VITE_API_URL=https://your-backend.onrender.com/api`
+## Project origin, contributions and license
 
-## Contributing
+This repository is a customized copy of [Paisable](https://github.com/Code-A2Z/paisable). The upstream project and its contributors supplied the original codebase. Changes made in this repository should be described accurately in its commit history and project notes.
 
-Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
+The original [MIT License](./LICENSE), including its copyright notice, must accompany this project. See the license file for the complete terms.
 
-Please refer to our [Contributing Guide](CONTRIBUTING.md) for detailed instructions on how to get started with your contribution.
-
-## Contributors
-
-We'd like to extend our heartfelt thanks to everyone who has contributed to **Paisable** — whether through code, design, documentation, bug reports, or ideas. Your efforts make this project better for everyone. 💖
-
-<a href="https://github.com/Code-A2Z/paisable/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Code-A2Z/paisable" />
-</a>
-
-### 🙌 Individual Acknowledgments
-
-* [@archa8](https://github.com/archa8) – Project Developer & Maintainer
-* [@Avdhesh-Varshney](https://github.com/Avdhesh-Varshney) - Maintainer
-
-> Want to see your name here? Check out our [Contributing Guide](CONTRIBUTING.md) and submit your first pull request!
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
-
-## Author
-
-Developed by [**Archa**](https://github.com/archa8)
+For contribution workflow and repository guidelines, see [CONTRIBUTING.md](./CONTRIBUTING.md).
