@@ -1,8 +1,10 @@
 # AI Expense Tracker
 
-A full-stack personal finance application for recording income and expenses, reviewing spending patterns, and managing receipt uploads. This repository contains a customized copy of the open-source **Paisable** project, with its original MIT license and attribution retained.
+A full-stack personal finance application for recording income and expenses, reviewing spending patterns, managing budgets, and processing receipt uploads.
 
-> **Project origin:** Based on [Code-A2Z/Paisable](https://github.com/Code-A2Z/paisable), originally developed and maintained by [Archa (@archa8)](https://github.com/archa8), with contributions from the upstream community. The original copyright and license notices are preserved in this repository.
+**Repository maintainer:** [Piyush Goyal](https://github.com/Piyushg000)
+
+This repository is maintained as a customized portfolio project based on the open-source **Paisable** application. The existing upstream codebase and its original license notices are acknowledged below.
 
 ## Features
 
@@ -148,9 +150,13 @@ The application can be deployed with a separately configured frontend and backen
 
 Set `VITE_API_URL` to the deployed backend API base URL, ending in `/api`. No live deployment is claimed by this repository documentation.
 
-## Project origin, contributions and license
+## Repository maintenance
 
-This repository is a customized copy of [Paisable](https://github.com/Code-A2Z/paisable). The upstream project and its contributors supplied the original codebase. Changes made in this repository should be described accurately in its commit history and project notes.
+This repository is maintained by [Piyush Goyal](https://github.com/Piyushg000). Repository-level customization includes the project name and application metadata, setup documentation, and portfolio presentation. Please refer to the commit history for the exact changes made in this repository.
+
+## Original project and license
+
+This project is based on [Paisable](https://github.com/Code-A2Z/paisable), originally developed by [Archa (@archa8)](https://github.com/archa8), with contributions from the upstream community. The upstream codebase is acknowledged here, and its original notices are retained.
 
 The original [MIT License](./LICENSE), including its copyright notice, must accompany this project. See the license file for the complete terms.
 
