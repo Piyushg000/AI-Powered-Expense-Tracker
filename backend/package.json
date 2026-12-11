@@ -1,8 +1,8 @@
 {
   "name": "finance-tracker",
   "version": "1.0.0",
-  "description": "This is the backend for the Finance Tracker",
-  "license": "ISC",
+  "description": "Backend API for the AI Expense Tracker application",
+  "license": "MIT",
   "author": "Archa",
   "type": "commonjs",
   "main": "server.js",
