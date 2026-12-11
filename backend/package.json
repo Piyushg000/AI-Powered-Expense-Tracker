@@ -1,7 +1,7 @@
 {
-  "name": "finance-tracker",
+  "name": "ai-expense-tracker-api",
   "version": "1.0.0",
-  "description": "Backend API for the AI Expense Tracker application",
+  "description": "Backend API for AI Expense Tracker",
   "license": "MIT",
   "author": "Archa",
   "type": "commonjs",
